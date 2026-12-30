@@ -2,6 +2,13 @@
 
 *Every Stone Changes Everything.*
 
+[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/31920/frostline-northern-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/31920/frostline-northern-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+
+Built for [make.fun](https://make.fun) — bounty: [Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125).
+
+
 A complete, original curling game set in an aurora-lit Arctic arena, built
 for make.fun's "Make the best curling game" bounty. EMBER, the flame foxes,
 face TIDAL, the ice whales, over 4 ends of 6 stones — with hammer, blank
