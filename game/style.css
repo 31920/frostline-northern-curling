@@ -1,0 +1,17 @@
+/* FROSTLINE shell: a full-window canvas, letterboxed by the game itself. */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #04101f;
+  overflow: hidden;
+}
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
