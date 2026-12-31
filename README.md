@@ -55,7 +55,7 @@ game/
   src/stones.js          granite stones, sweeping brushes, particles
   src/ui.js              broadcast scoreboard, delivery console, menus
   src/game.js            match flow, challenges, replays, screenshot scenes
-screenshots/             four 1920x1080 renders of the running game
+screenshots/             four 1280x720 renders of the running game
 tests/run-tests.js       physics / scoring / AI self-tests
 ```
 

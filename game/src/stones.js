@@ -136,8 +136,8 @@
     var px = -uy, py = ux;
     [-1, 1].forEach(function (side, i) {
       var phase = Math.sin(time * 26 + i * Math.PI);
-      var bx = stone.x + ux * (stone.r + 34) + px * side * 30 + px * phase * 17;
-      var by = stone.y + uy * (stone.r + 34) + py * side * 30 + py * phase * 17;
+      var bx = stone.x + ux * (stone.r + 38) + px * side * 46 + px * phase * 15;
+      var by = stone.y + uy * (stone.r + 38) + py * side * 46 + py * phase * 15;
       ctx.save();
       ctx.translate(bx, by);
       ctx.rotate(Math.atan2(uy, ux));

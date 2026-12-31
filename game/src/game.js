@@ -335,7 +335,8 @@
     if (G.sweepTrail.length > 1) {
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      [[46, 'rgba(255,255,255,0.20)'], [28, 'rgba(150,230,255,0.28)']].forEach(function (pass) {
+      [[56, 'rgba(255,255,255,0.32)'], [36, 'rgba(90,200,255,0.45)'],
+       [16, 'rgba(255,255,255,0.45)']].forEach(function (pass) {
         ctx.strokeStyle = pass[1];
         ctx.lineWidth = pass[0];
         ctx.beginPath();
@@ -487,7 +488,7 @@
     var status = '';
     if (G.replaying) status = '● ' + lang.replay;
     else if (G.phase === 'aiwait') status = F.TEAMS[G.turn].name + ' ' + lang.aiThinking;
-    else if (G.mode === 'challenge' && G.phase === 'aim') {
+    else if (G.mode === 'challenge' && (G.phase === 'aim' || G.phase === 'charge')) {
       status = lang.challenge + ' ' + (G.challenge + 1) + ' · ' +
         (settings.lang === 'zh' ? CHALLENGES[G.challenge].cn : CHALLENGES[G.challenge].name) +
         ' — ' + CHALLENGES[G.challenge].desc;
@@ -573,8 +574,8 @@
 
     ctx.fillStyle = 'rgba(200,230,255,0.85)';
     ctx.font = F.font(21, 600);
-    ctx.fillText(lang.difficulty + ': ' + lang[settings.difficulty] +
-      '   ·   EMBER vs TIDAL   ·   ' + lang.end + ' 1–4', 960, 972);
+    ctx.fillText(lang.difficulty + ': ' + lang.rookie + ' · ' + lang.pro + ' · ' +
+      lang.master + '   ·   EMBER vs TIDAL   ·   ' + lang.end + ' 1–4', 960, 972);
   }
 
   function panel(title) {
@@ -794,58 +795,36 @@
       place(0, F.HOUSE.x + 40, F.HOUSE.y + 60, -0.7);
       place(1, F.HOUSE.x + 150, F.HOUSE.y - 40, 1.2);
       place(0, F.HOUSE.x - 190, F.HOUSE.y + 130, 0.2);
-      place(1, F.HOUSE.x - 330, F.HOUSE.y - 30, -0.3);
-      place(0, F.HOUSE.x - 420, F.HOUSE.y + 170, 0.9);
-      place(1, F.HOUSE.x - 560, F.HOUSE.y - 190, -0.9);
-      var moving = place(0, 940, 505, 0.6);
-      moving.vx = 420; moving.vy = 26; moving.moving = true;
+      place(1, F.HOUSE.x - 330, F.HOUSE.y - 230, -0.3);
+      place(0, F.HOUSE.x - 470, F.HOUSE.y + 230, 0.9);
+      var moving = place(0, 905, 478, 0.6);
+      moving.vx = 420; moving.vy = 30; moving.moving = true;
       G.delivered = moving;
       G.sweeping = true;
       G.stamina = 0.72;
-      for (var i = 0; i < 26; i++) {
-        G.sweepTrail.push({ x: 940 - i * 17, y: 505 - i * 1.6 + Math.sin(i / 4) * 7, age: i * 0.09 });
-        moving.trail.push({ x: 940 - i * 15, y: 505 - i * 1.5 });
+      for (var i = 0; i < 40; i++) {
+        G.sweepTrail.push({ x: 905 - i * 18, y: 478 - i * 1.8 + Math.sin(i / 4) * 8, age: i * 0.06 });
+        moving.trail.push({ x: 905 - i * 16, y: 478 - i * 1.7 });
       }
-      particles.burst(1000, 475, 34, 'rgba(235,248,255,', 170);
-      particles.burst(990, 550, 26, 'rgba(200,235,255,', 140);
+      particles.burst(985, 420, 90, 'rgba(110,195,255,', 300);
+      particles.burst(975, 545, 75, 'rgba(140,215,255,', 260);
+      particles.burst(925, 480, 50, 'rgba(255,255,255,', 200);
       G.message = 'EMBER · Draw';
     } else if (n === 2) {
-      G.remaining = [3, 3];
-      G.turn = 0;
-      G.phase = 'charge';
-      G.power = 0.68;
-      G.curl = 0.85;
-      G.aimAngle = -0.09;
-      keys['shift'] = true;
-      place(1, F.HOUSE.x - 335, F.HOUSE.y - 130, 0.3);
-      place(1, F.HOUSE.x - 335, F.HOUSE.y + 130, -0.5);
-      place(1, F.HOUSE.x - 30, F.HOUSE.y + 20, 0.8);
-      place(0, F.HOUSE.x + 130, F.HOUSE.y - 110, -0.2);
-      place(0, F.HOUSE.x - 520, F.HOUSE.y + 210, 0.5);
-      G.stamina = 1;
+      // Main menu over the live arena: modes and AI difficulties on show.
+      G = { screen: 'menu', frozen: true };
+      particles.snow(120);
+      for (var j = 0; j < 10; j++) particles.update(0.12);
     } else if (n === 3) {
-      G.remaining = [1, 2];
-      G.turn = 0;
-      G.phase = 'slide';
-      G.replaying = false;
-      place(1, F.HOUSE.x - 46, F.HOUSE.y - 74, 0.4);
-      place(1, F.HOUSE.x + 58, F.HOUSE.y + 66, -0.8);
-      place(0, F.HOUSE.x - 128, F.HOUSE.y - 8, 1.1);
-      place(0, F.HOUSE.x + 180, F.HOUSE.y - 150, 0.1);
-      place(1, F.HOUSE.x - 300, F.HOUSE.y + 150, -0.4);
-      var striker = G.stones[2];
-      striker.vx = 260; striker.vy = 60;
-      G.delivered = striker;
-      G.sweeping = false;
-      G.stamina = 0.4;
-      G.message = '● ' + t().replay + ' — DOUBLE TAKEOUT';
-      for (var j = 0; j < 20; j++) {
-        striker.trail.push({ x: striker.x - j * 16, y: striker.y - j * 3 });
-      }
-      G.stones[0].trail = [{ x: F.HOUSE.x - 90, y: F.HOUSE.y - 30 }, { x: F.HOUSE.x - 66, y: F.HOUSE.y - 52 }];
-      G.stones[1].trail = [{ x: F.HOUSE.x + 6, y: F.HOUSE.y + 30 }, { x: F.HOUSE.x + 32, y: F.HOUSE.y + 48 }];
-      particles.burst(F.HOUSE.x - 80, F.HOUSE.y - 40, 70, 'rgba(240,250,255,', 320);
-      particles.burst(F.HOUSE.x + 10, F.HOUSE.y + 40, 40, 'rgba(190,230,255,', 240);
+      // Aurora challenge 6 mid-aim: three blue guards, tactical line on.
+      startChallenge(5);
+      G.frozen = true;
+      G.phase = 'charge';
+      G.power = 0.58;
+      G.curl = 0.9;
+      G.aimAngle = -0.15;
+      G.stamina = 1;
+      keys['shift'] = true;
     } else if (n === 4) {
       G.end = 4;
       G.scores = [5, 3];
